@@ -1,0 +1,80 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String     @id @default(uuid())
+  username  String     @unique
+  password  String
+  role      String     @default("USER") // "USER" or "OWNER"
+  stadiums  Stadium[]
+  reviews   Review[]
+  bookings  Booking[]
+  favorites Favorite[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Stadium {
+  id           String     @id @default(uuid())
+  name         String
+  length       Float
+  width        Float
+  is_occupied  Boolean    @default(false)
+  is_indoor    Boolean    @default(false)
+  price        Float
+  phone        String
+  whatsapp     String
+  address      String
+  landmark     String
+  photos       String[]
+  booked_hours String[]
+  rating       Float      @default(0)
+  reviewCount  Int        @default(0)
+  ownerId      String?
+  owner        User?      @relation(fields: [ownerId], references: [id])
+  reviews      Review[]
+  bookings     Booking[]
+  favorites    Favorite[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  text      String
+  rating    Int
+  stadiumId String
+  stadium   Stadium  @relation(fields: [stadiumId], references: [id])
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Booking {
+  id        String   @id @default(uuid())
+  date      String
+  timeSlot  String
+  stadiumId String
+  stadium   Stadium  @relation(fields: [stadiumId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  status    String   @default("confirmed") // confirmed, cancelled
+  createdAt DateTime @default(now())
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  stadiumId String
+  stadium   Stadium  @relation(fields: [stadiumId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, stadiumId])
+}

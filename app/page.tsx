@@ -1,65 +1,75 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { MapPin, Maximize, Star } from "lucide-react";
+import LoadingSpinner from "./components/LoadingSpinner";
+import { useGetStadiumsQuery } from '@/lib/api';
+import { useTranslation } from 'react-i18next';
 
 export default function Home() {
+  const { data, isLoading } = useGetStadiumsQuery();
+  const stadiums = [...(data?.data || [])].sort((a: any, b: any) => (b.rating || 0) - (a.rating || 0)).slice(0, 5);
+  const { t } = useTranslation();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <section className="hero">
+        <div className="hero-bg">
+          <img src="/bg.png" alt="Stadium background" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-content animate-fade-in">
+          <h1>{t('heroTitle')} <span>{t('heroHighlight')}</span></h1>
+          <p className="delay-1 animate-fade-in">{t('heroSubtitle')}</p>
+          <div className="hero-actions delay-2 animate-fade-in">
+            <Link href="/stadiums" className="btn-primary">{t('findPitch')}</Link>
+            <Link href="/login" className="btn-outline">{t('ownerPortal')}</Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="stadiums" style={{ padding: '5rem 5%' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem' }}>
+          <div>
+            <h2 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>{t('topRated')}</h2>
+            <p style={{ color: 'var(--text-muted)' }}>{t('topRatedDesc')}</p>
+          </div>
+          <Link href="/stadiums" className="btn-outline">{t('viewAll')}</Link>
+        </div>
+
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : (
+          <div className="grid">
+            {stadiums.map((stadium: any) => (
+              <Link href={`/stadiums/${stadium.id}`} key={stadium.id} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="card stadium-card">
+                  <div className="stadium-image-wrapper">
+                    <img src={stadium.photos?.[0] || "/bg.png"} alt="Stadium" className="stadium-image" style={{ width: '100%', height: '220px', objectFit: 'cover', borderRadius: '16px' }} />
+                    <div className="stadium-status free" style={{ position: 'absolute', top: '10px', right: '10px', background: 'var(--glass-bg)', padding: '5px 15px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold', backdropFilter: 'blur(10px)', color: 'var(--primary)' }}>
+                      {stadium.is_indoor ? t('indoor') : t('outdoor')}
+                    </div>
+                  </div>
+                  <div className="stadium-info" style={{ padding: '1.5rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                      <h3 style={{ fontSize: '1.3rem', margin: 0 }}>{stadium.name}</h3>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', color: '#f5c518', fontWeight: 'bold' }}>
+                        <Star size={16} fill="#f5c518" />{stadium.rating ? stadium.rating.toFixed(1) : 'New'}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={16} color="var(--primary)" /> {stadium.address}</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Maximize size={16} color="var(--primary)" /> {stadium.length}x{stadium.width}m</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
+                      <div style={{ fontSize: '1.2rem', fontWeight: 'bold' }}>{stadium.price} <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>{t('perHour')}</span></div>
+                      <button className="btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem', borderRadius: '8px' }}>{t('viewDetails')}</button>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
   );
 }
