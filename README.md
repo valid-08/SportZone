@@ -1,36 +1,36 @@
+https://github.com/user-attachments/assets/9ad6fcfe-f2e5-4bca-b8b2-fb29af9b8ddb
+
+https://github.com/user-attachments/assets/7146702a-5bf8-4c61-973a-360bd1a3ca7c
+
+https://github.com/user-attachments/assets/7562e4ff-58d7-4f23-a185-51b8ae523685
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+SportZone — это
+Full-stack платформа для бронирования футбольных полей в Душанбе.
 
-First, run the development server:
+Что умеет:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔐 Регистрация/логин с двумя ролями — обычный пользователь и владелец стадиона
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🏟️ Каталог стадионов с фильтрами по цене и доступности
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+📅 Бронирование — выбор даты и нескольких временных слотов с автоматическим расчётом цены
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+⭐ Отзывы и рейтинги — звёзды + текст, автопересчёт среднего рейтинга
 
-## Learn More
+❤️ Избранное — добавление/удаление стадионов
 
-To learn more about Next.js, take a look at the following resources:
+🏆 Программа лояльности — 4 уровня (Rookie → Champion) со скидками
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🛠️ Админ-панель для владельцев — CRUD стадионов, управление расписанием, пользователями
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+🌍 3 языка — English, Русский, Тоҷикӣ
 
-## Deploy on Vercel
+📖 Swagger UI — интерактивная документация API
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Стек:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Frontend: Next.js 16, React 19, TypeScript, Redux Toolkit (RTK Query), i18next
+
+Backend: Node.js, Next.js API Routes, Prisma ORM, PostgreSQL (Neon), JWT, bcryptjs
