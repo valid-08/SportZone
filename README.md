@@ -1,10 +1,4 @@
-https://github.com/user-attachments/assets/9ad6fcfe-f2e5-4bca-b8b2-fb29af9b8ddb
-
-https://github.com/user-attachments/assets/7146702a-5bf8-4c61-973a-360bd1a3ca7c
-
-https://github.com/user-attachments/assets/7562e4ff-58d7-4f23-a185-51b8ae523685
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OVERVIEW
 
 SportZone — это
 Full-stack платформа для бронирования футбольных полей в Душанбе.
@@ -29,7 +23,19 @@ Full-stack платформа для бронирования футбольны
 
 📖 Swagger UI — интерактивная документация API
 
-Стек:
+
+# PREVIEW
+
+https://github.com/user-attachments/assets/9ad6fcfe-f2e5-4bca-b8b2-fb29af9b8ddb
+
+https://github.com/user-attachments/assets/7146702a-5bf8-4c61-973a-360bd1a3ca7c
+
+https://github.com/user-attachments/assets/7562e4ff-58d7-4f23-a185-51b8ae523685
+
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+
+# Стек:
 
 Frontend: Next.js 16, React 19, TypeScript, Redux Toolkit (RTK Query), i18next
 
